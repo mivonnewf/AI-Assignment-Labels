@@ -1,6 +1,6 @@
 # AI Assignment Labels
 
-A free, one-page builder that lets an instructor make a label set for one assignment:
+A free, one-page builder that lets an instructor make a label set for one assignment, combining the assignment's AI and ground rules with an optional AI consent notice for course materials:
 
 - **AI use**: Required, Limited or Prohibited, with optional finer detail from the AI Assessment Scale, a "first attempt by hand" rule, and the tools students may use
 - **Other ground rules**: getting help, collaboration, showing your process, citation, research, reuse of prior work, where the work happens, devices, deadlines, plus up to two rules of your own
@@ -9,7 +9,7 @@ A free, one-page builder that lets an instructor make a label set for one assign
 
 Labels come in three styles (Assignment Facts, Map Legend, Icon Tiles), each with an optional one-line strip for the top of an assignment that links down to the full label. They download as PNG or SVG images, copy as script-free HTML for Canvas or any other LMS (the strip can also be copied on its own, for the later pages of a multi-page assignment), copy as plain text, or save as a link. Nothing is stored or sent anywhere.
 
-**Use it:** https://mivonnewf.github.io/AI-Assignment-Labels-/ (no sign-in; nothing is stored or sent anywhere).
+**Use it:** https://mivonnewf.github.io/AI-Assignment-Labels/ (no sign-in; nothing is stored or sent anywhere).
 
 ## Make a campus edition
 
@@ -39,9 +39,9 @@ Plan to check the tools and links each semester; they go out of date.
 
 By [Ivonne Wallace Fuentes](https://mivonnewf.substack.com), 2026; first built for the Virginia Tech Center for Excellence in Teaching and Learning.
 
-New in this adaptation: three AI stances lead the AI row, with the AI Assessment Scale as optional detail; write-in tools; three new rules (First attempt by hand, Show your process, Student disclosure, with room for the instructor's own questions) and up to two of the instructor's own rules, with icons drawn for them; the consent levels as visible choices; the Assignment Facts, Map Legend and Icon Tiles styles, each with a one-line strip for the top of an assignment; and the live style gallery.
+New in this adaptation: assignment rules and Watkins's AI consent labels combined in one label; three AI stances lead the AI row, with the AI Assessment Scale as optional detail; write-in tools; three new rules (First attempt by hand, Show your process, Student disclosure, with room for the instructor's own questions) and up to two of the instructor's own rules, with icons drawn for them; the consent levels as visible choices; the Assignment Facts, Map Legend and Icon Tiles styles, each with a one-line strip for the top of an assignment; and the live style gallery.
 
-Adapted from Marc Watkins's [Academic Integrity Icons](https://github.com/mwatkins03-netizen/Academic-Integrity-Icons-Claude-4.8-) and [Data Consent Labels](https://github.com/mwatkins03-netizen/Copyright-Labels) (University of Mississippi), with his permission to adapt with attribution; the Data Consent Labels are CC BY 4.0. Watkins shared both builders in ["Our Course Materials Have a New Audience"](https://marcwatkins.substack.com/p/our-course-materials-have-a-new-audience) (*Rhetorica*, Nov 13, 2026).
+Adapted from Marc Watkins's [Academic Integrity Icons](https://github.com/mwatkins03-netizen/Academic-Integrity-Icons-Claude-4.8-) and [Data Consent Labels](https://github.com/mwatkins03-netizen/Copyright-Labels) (University of Mississippi), with his permission to adapt with attribution; the Data Consent Labels are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is an adaptation, not a GitHub fork: the code is new, written in dialogue with Claude, and borrows the two builders' ideas, levels and wording under the permissions above. Watkins shared both builders in ["Our Course Materials Have a New Audience"](https://marcwatkins.substack.com/p/our-course-materials-have-a-new-audience) (*Rhetorica*, Nov 13, 2026).
 
 The student disclosure block comes from an idea by student Arjun Mohan, in the comments on that post.
 
