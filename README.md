@@ -9,7 +9,7 @@ A free, one-page builder that lets an instructor make a label set for one assign
 
 Labels come in three styles (Assignment Facts, Map Legend, Icon Tiles), each with an optional one-line strip for the top of an assignment that links down to the full label. They download as PNG or SVG images, copy as script-free HTML for Canvas or any other LMS (the strip can also be copied on its own, for the later pages of a multi-page assignment), copy as plain text, or save as a link. Nothing is stored or sent anywhere.
 
-**Use it:** open the page at this repository's GitHub Pages address (see "About," at the top right of the repository).
+**Use it:** https://mivonnewf.github.io/AI-Assignment-Labels-/ (no sign-in; nothing is stored or sent anywhere).
 
 ## Make a campus edition
 
