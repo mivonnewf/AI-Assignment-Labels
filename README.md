@@ -5,9 +5,9 @@ A free, one-page builder that lets an instructor make a label set for one assign
 - **AI use**: Required, Limited or Prohibited, with optional finer detail from the AI Assessment Scale, a "first attempt by hand" rule, and the tools students may use
 - **Other ground rules**: getting help, collaboration, showing your process, citation, research, reuse of prior work, where the work happens, devices, deadlines, plus up to two rules of your own
 - **A student disclosure block**: a short form where students say what they actually used, plus up to three questions of the instructor's own
-- **An optional notice for AI tools**: a consent label that tells students, and the AI systems that read the page, whether course materials may be processed by AI
+- **An optional AI consent notice**: a consent label that tells students, and the AI systems that read the page, whether course materials may be processed by AI
 
-Labels come in three styles (Assignment Facts, Map Legend, Icon Tiles), each with an optional one-line strip for the top of an assignment that links down to the full label. They download as PNG or SVG images, copy as script-free HTML for Canvas or any other LMS (the strip can also be copied on its own, for the later pages of a multi-page assignment), copy as plain text, or save as a link. Nothing is stored or sent anywhere.
+Labels come in three styles (Assignment Facts, Map Legend, Icon Tiles), each with an optional one-line strip: at the top of a long assignment page it links down to the full label, and on its own it works at the top or bottom of other pages or under uploaded files. They download as PNG or SVG images, copy as script-free HTML for Canvas or any other LMS (the strip can also be copied on its own, for the later pages of a multi-page assignment), copy as plain text, or save as a link. Nothing is stored or sent anywhere.
 
 **Use it:** https://mivonnewf.github.io/AI-Assignment-Labels/ (no sign-in; nothing is stored or sent anywhere).
 

@@ -237,7 +237,7 @@ const EDITION = {
     student:"Use only your institution's approved AI tools, signed in with your institutional account TOOLS. Do not paste this material into a personal or free chatbot.",
     stopWhere:"an AI tool your institution has approved, signed in with your institutional account" },
   consentL2option: "not even campus-licensed tools (exams, other people's work)",
-  stripLabel: "<b>Add a one-line strip on top.</b> It sits at the top of the assignment page in your LMS, above the full label, so students see the rules at a glance when they open the assignment. Its link jumps down to the full label.",
+  stripLabel: "<b>Add a one-line strip on top</b> (optional). Useful when the full label sits further down a long assignment page: students see the rules at a glance, and its link jumps down to the full label. Skip it when the label goes right at the top.",
   iconBase: "https://mivonnewf.github.io/AI-Assignment-Labels/icons/",                          // web folder holding the icon PNGs (for LMS pastes, which drop drawn icons); "" until hosted
   lockupUrl: "",                         // web address of the logo for LMS pastes; "" leaves it out there
   fileSuffix: "ai-label",
@@ -246,13 +246,13 @@ const EDITION = {
   stanceIntro: 'Three common stances for course AI policies. You can choose a different stance for each assignment.',
   toolsIntro: 'Write in the tools students may use, ideally ones your institution has approved.',
   discHint: 'A one-line disclosure on any assignment where AI was used. Your label states the rules; the student\'s line states what they actually did.',
-  howTo: 'Best: <b>Copy as HTML</b>, then paste it into your course site\'s HTML editor (in Canvas, the &lt;/&gt; button in the assignment editor). It needs no scripts and stays put even if this site moves. Or download the image and insert it, then paste the plain text under it so screen readers and AI tools can read the rules. For an assignment spread over several pages, paste <b>Copy strip only</b> at the top of each later page. Always paste into the HTML editor (&lt;/&gt;), not the regular editor, or the code shows as text.',
+  howTo: 'Best: <b>Copy as HTML</b>, then paste it into your course site\'s HTML editor (in Canvas, the &lt;/&gt; button in the assignment editor). It needs no scripts and stays put even if this site moves. Or download the image and insert it, then paste the plain text under it so screen readers and AI tools can read the rules. For other pages of the assignment, or under uploaded files such as PDFs, paste <b>Copy strip only</b>: a compact one-line version of the rules that works at the top or bottom of a page. Always paste into the HTML editor (&lt;/&gt;), not the regular editor, or the code shows as text.',
 
   creditLine: "Labels: Ivonne Wallace Fuentes (first built for Virginia Tech CETL) · adapted from Marc Watkins (U. Mississippi) · disclosure idea: Arjun Mohan · CC BY-NC-SA 4.0",
   creditHtml: 'Labels by <a href="https://mivonnewf.substack.com">Ivonne Wallace Fuentes</a> · adapted from <a href="WATKINS_POST">Marc Watkins</a> · disclosure idea: Arjun Mohan · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>',
   footerHtml: '<p><b>Credits and license.</b> AI Assignment Labels by <a href="https://mivonnewf.substack.com" target="_blank" rel="noopener">Ivonne Wallace Fuentes</a>, 2026; first built for the Virginia Tech Center for Excellence in Teaching and Learning. New in this adaptation: assignment rules and Watkins\'s AI consent labels combined in one label; three AI stances lead the AI row, with the AI Assessment Scale as optional detail; write-in tools; three new rules (First attempt by hand, Show your process, Student disclosure, with room for the instructor\'s own questions) and up to two of the instructor\'s own, with icons drawn for them; the consent levels as visible choices; the Assignment Facts, Map Legend and Icon Tiles styles, each with a one-line strip for the top of an assignment; and the live style gallery. Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: share and adapt for noncommercial use, with credit, under the same license.</p>'
     + '<p>Adapted from Marc Watkins\'s <a href="https://github.com/mwatkins03-netizen/Academic-Integrity-Icons-Claude-4.8-" target="_blank" rel="noopener">Academic Integrity Icons</a> and <a href="https://github.com/mwatkins03-netizen/Copyright-Labels" target="_blank" rel="noopener">Data Consent Labels</a> (University of Mississippi), with his permission to adapt with attribution; the Data Consent Labels are licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. This is an adaptation, not a fork: the code is new, written in dialogue with Claude. The student disclosure block comes from an idea by student Arjun Mohan, in the comments on Watkins\'s <a href="https://marcwatkins.substack.com/p/our-course-materials-have-a-new-audience" target="_blank" rel="noopener">"Our Course Materials Have a New Audience"</a> (<i>Rhetorica</i>, Nov 13, 2026), the post where he shared both builders. AI Assessment Scale levels: Mike Perkins, Leon Furze, Jasper Roe and Jason MacVaugh (2024), <a href="https://aiassessmentscale.com/" target="_blank" rel="noopener">aiassessmentscale.com</a>, CC BY-NC-SA 4.0.</p>'
-    + '<p>Nothing is stored or sent anywhere: your label lives in your downloads, your course page or your link. Not legal advice. To make an edition with your campus\'s name, colours, approved tools and support links, edit the settings block at the top of this page\'s code (the README explains each setting). v0.10. Built in dialogue with Claude (Opus 5.5).</p>'
+    + '<p>Nothing is stored or sent anywhere: your label lives in your downloads, your course page or your link. Not legal advice. To make an edition with your campus\'s name, colours, approved tools and support links, edit the settings block at the top of this page\'s code (the README explains each setting). v0.11. Built in dialogue with Claude (Opus 5.5).</p>'
 };
 /* ===================== EDITION SETTINGS: END ===================== */
 
@@ -341,7 +341,7 @@ const CATS = [
 /* ---------- state ---------- */
 const st = { title:"", course:"", stance:"limited", firstHand:false, aias:"", tools:[], customTools:[],
   cats:{}, customs:[{on:false,label:"",text:"",status:"info"},{on:false,label:"",text:"",status:"info"}],
-  style:"B", strip:true, disc:true, discWhy:"", discExtra:"", consent:false, cLevel:1, cScope:"assignment", cTrain:true, cHolder:"" };
+  style:"B", strip:false, disc:true, discWhy:"", discExtra:"", consent:false, cLevel:1, cScope:"assignment", cTrain:true, cHolder:"" };
 CATS.forEach(c => st.cats[c.id] = { on:c.on, opt:c.def });
 
 const $ = id => document.getElementById(id);
@@ -623,6 +623,7 @@ function asSVG(){ // wraps the HTML label in SVG for image download
 /* ---------- Canvas-safe translation (Canvas's HTML allowlist, checked Dec 9, 2026 in instructure/canvas-lms canvas_sanitize.rb:
    no <svg>, img src only http/https, no font-weight / text-transform / letter-spacing / box-sizing) ---------- */
 function markSpan(st, s){
+  if(E.iconBase) return '<img src="'+esc(E.iconBase+"mark-"+st+".png")+'" width="'+s+'" height="'+s+'" alt="" style="vertical-align:middle">';
   const base='display:inline-block;vertical-align:middle;text-align:center;color:#fff;font-size:'+Math.round(s*.72)+'px;line-height:'+s+'px;';
   if(st==="yes")  return '<span aria-hidden="true" style="'+base+'width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+GREEN+'"><b>✓</b></span>';
   if(st==="cond") return '<span aria-hidden="true" style="'+base+'width:'+(s-4)+'px;height:'+(s-4)+'px;border-radius:50%;border:2px solid '+OR+';background:linear-gradient(90deg,#fff 50%,'+OR+' 50%)"></span>';
@@ -660,6 +661,8 @@ function canvasSafe(html){
     if(up==="uppercase") tn.nodeValue=tn.nodeValue.toUpperCase();
     if(w && +w>=600 && !/^(B|STRONG)$/.test(tn.parentElement.tagName)){ const b=document.createElement("strong"); tn.replaceWith(b); b.appendChild(tn); }
   });
+  // empty answer lines collapse in Canvas: give each one a non-breaking space and a block of its own
+  root.querySelectorAll("span").forEach(sp => { if(!sp.textContent.trim() && !sp.children.length && /border-bottom/.test(sp.getAttribute("style")||"")){ sp.innerHTML="&nbsp;"; sp.style.display="block"; } });
   root.querySelectorAll("[style]").forEach(el => {
     ["font-weight","text-transform","letter-spacing","box-sizing"].forEach(p => el.style.removeProperty(p));
     if(el.style.width==="760px"){ el.style.removeProperty("width"); el.style.maxWidth="760px"; }
