@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Assignment Labels</title>
+<meta name="claude:search" content="A form for instructors to build an assignment label that states AI-use rules and other ground rules. Pick a stance, switch rules on or off, choose one of three styles, then download an image or copy HTML for a course site. Looks like a nutrition-facts panel, a map legend or a row of icon tiles; also called an AI policy label or syllabus AI statement builder.">
 <meta name="description" content="A free builder for per-assignment AI labels: what AI use is allowed, the other ground rules, an optional student disclosure block and an optional AI consent notice for your course materials. Labels download as images or paste into a course site as HTML. Make a campus edition by editing one settings block.">
 <!--
   AI ASSIGNMENT LABELS: one source file, two editions (v0.6, Dec 9-10, 2026).
@@ -162,7 +163,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);min-hei
 .prev h2{margin:0 0 10px;font-size:18px;color:var(--primary)}
 .stylepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
 .gal{display:flex;flex-direction:column;gap:6px;align-items:stretch;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;font:inherit;text-align:center}
-.gal[aria-checked=true]{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
+.gal[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
 .gal:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .thumb{display:block;height:150px;overflow:hidden;border-radius:6px;background:#F7F5F2;pointer-events:none}
 .thumb>div{transform-origin:0 0}
@@ -177,9 +178,9 @@ pre.notice{white-space:pre-wrap;font:12px/1.45 Menlo,Consolas,monospace;backgrou
   <div class="prev">
     <h2>Your label</h2>
     <p class="hint" id="styleHint">Choose a style. Each preview shows your own label.</p>
-    <div class="stylepick" role="radiogroup" aria-labelledby="styleHint"><button type="button" class="gal" data-style="A" role="radio"><span class="thumb" data-thumb="A"></span><span class="gname">Nutrition label</span></button><button type="button" class="gal" data-style="B" role="radio"><span class="thumb" data-thumb="B"></span><span class="gname">Map legend</span></button><button type="button" class="gal" data-style="C" role="radio"><span class="thumb" data-thumb="C"></span><span class="gname">Icon tiles</span></button></div>
+    <div class="stylepick" role="group" aria-labelledby="styleHint"><button type="button" class="gal" data-style="A" aria-pressed="false"><span class="thumb" aria-hidden="true" inert data-thumb="A"></span><span class="gname">Nutrition label</span></button><button type="button" class="gal" data-style="B" aria-pressed="false"><span class="thumb" aria-hidden="true" inert data-thumb="B"></span><span class="gname">Map legend</span></button><button type="button" class="gal" data-style="C" aria-pressed="false"><span class="thumb" aria-hidden="true" inert data-thumb="C"></span><span class="gname">Icon tiles</span></button></div>
     <label class="chk" style="margin:0 0 10px"><input type="checkbox" id="strip" checked><span id="stripLbl"></span></label>
-    <div id="svgBox" aria-live="polite"></div>
+    <div id="svgBox" role="region" aria-label="Label preview"></div>
     <div class="exports">
       <button class="btn" id="dlPng" type="button">Download image (PNG)</button>
       <button class="btn alt" id="dlSvg" type="button">Download image (SVG)</button>
@@ -252,7 +253,7 @@ const EDITION = {
   creditHtml: 'Labels by <a href="https://mivonnewf.substack.com">Ivonne Wallace Fuentes</a> · adapted from <a href="WATKINS_POST">Marc Watkins</a> · disclosure idea: Arjun Mohan · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>',
   footerHtml: '<p><b>Credits and license.</b> AI Assignment Labels by <a href="https://mivonnewf.substack.com" target="_blank" rel="noopener">Ivonne Wallace Fuentes</a>, 2026; first built for the Virginia Tech Center for Excellence in Teaching and Learning. New in this adaptation: assignment rules and Watkins\'s AI consent labels combined in one label; three AI stances lead the AI row, with the AI Assessment Scale as optional detail; write-in tools; three new rules (First attempt by hand, Show your process, Student disclosure, with room for the instructor\'s own questions) and up to two of the instructor\'s own, with icons drawn for them; the consent levels as visible choices; the Assignment Facts, Map Legend and Icon Tiles styles, each with a one-line strip for the top of an assignment; and the live style gallery. Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: share and adapt for noncommercial use, with credit, under the same license.</p>'
     + '<p>Adapted from Marc Watkins\'s <a href="https://github.com/mwatkins03-netizen/Academic-Integrity-Icons-Claude-4.8-" target="_blank" rel="noopener">Academic Integrity Icons</a> and <a href="https://github.com/mwatkins03-netizen/Copyright-Labels" target="_blank" rel="noopener">Data Consent Labels</a> (University of Mississippi), with his permission to adapt with attribution; the Data Consent Labels are licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. This is an adaptation, not a fork: the code is new, written in dialogue with Claude. The student disclosure block comes from an idea by student Arjun Mohan, in the comments on Watkins\'s <a href="https://marcwatkins.substack.com/p/our-course-materials-have-a-new-audience" target="_blank" rel="noopener">"Our Course Materials Have a New Audience"</a> (<i>Rhetorica</i>, Nov 13, 2026), the post where he shared both builders. AI Assessment Scale levels: Mike Perkins, Leon Furze, Jasper Roe and Jason MacVaugh (2024), <a href="https://aiassessmentscale.com/" target="_blank" rel="noopener">aiassessmentscale.com</a>, CC BY-NC-SA 4.0.</p>'
-    + '<p>Nothing is stored or sent anywhere: your label lives in your downloads, your course page or your link. Not legal advice. To make an edition with your campus\'s name, colours, approved tools and support links, edit the settings block at the top of this page\'s code (the README explains each setting). v0.11. Built in dialogue with Claude (Opus 5.5).</p>'
+    + '<p>Nothing is stored or sent anywhere: your label lives in your downloads, your course page or your link. Not legal advice. To make an edition with your campus\'s name, colours, approved tools and support links, edit the settings block at the top of this page\'s code (the README explains each setting). v0.12.1. Built in dialogue with Claude (Opus 5.5).</p>'
 };
 /* ===================== EDITION SETTINGS: END ===================== */
 
@@ -341,7 +342,7 @@ const CATS = [
 /* ---------- state ---------- */
 const st = { title:"", course:"", stance:"limited", firstHand:false, aias:"", tools:[], customTools:[],
   cats:{}, customs:[{on:false,label:"",text:"",status:"info"},{on:false,label:"",text:"",status:"info"}],
-  style:"B", strip:false, disc:true, discWhy:"", discExtra:"", consent:false, cLevel:1, cScope:"assignment", cTrain:true, cHolder:"" };
+  style:"A", strip:false, disc:true, discWhy:"", discExtra:"", consent:false, cLevel:1, cScope:"assignment", cTrain:true, cHolder:"" };
 CATS.forEach(c => st.cats[c.id] = { on:c.on, opt:c.def });
 
 const $ = id => document.getElementById(id);
@@ -359,10 +360,10 @@ const aiasSel = $("aias"); AIAS.forEach(a => { const o=document.createElement("o
 function renderChips(){
   const box=$("toolChips"); box.innerHTML="";
   box.hidden = !E.approvedTools.length;
-  E.approvedTools.forEach(t => { const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t;
+  E.approvedTools.forEach(t => { const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t; b.dataset.fk="tool:"+t;
     b.setAttribute("aria-pressed", st.tools.includes(t)); b.onclick=()=>{ st.tools = st.tools.includes(t) ? st.tools.filter(x=>x!==t) : st.tools.concat(t); update(); }; box.appendChild(b); });
   const cb=$("toolCustom"); cb.innerHTML="";
-  st.customTools.forEach(t => { const b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("aria-pressed","true"); b.textContent=t+" ✕"; b.title="Remove";
+  st.customTools.forEach(t => { const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t+" ✕"; b.title="Remove"; b.setAttribute("aria-label","Remove "+t); b.dataset.fk="ctool:"+t;
     b.onclick=()=>{ st.customTools = st.customTools.filter(x=>x!==t); update(); }; cb.appendChild(b); });
   $("toolWarn").hidden = !(st.customTools.length && E.unapprovedRule);
 }
@@ -375,7 +376,7 @@ function renderCats(){
   CATS.forEach(c => {
     const s=st.cats[c.id], d=document.createElement("div"); d.className="cat";
     d.innerHTML='<div class="top"><b>'+esc(c.label)+'</b><label class="switch"><input type="checkbox" '+(s.on?"checked":"")+' aria-label="Include '+esc(c.label)+'"> include</label></div>';
-    const sel=document.createElement("select"); sel.setAttribute("aria-label", c.label+" rule"); sel.hidden=!s.on;
+    const sel=document.createElement("select"); sel.setAttribute("aria-label", c.label+" rule"); sel.dataset.fk="cat:"+c.id+":sel"; d.querySelector("input").dataset.fk="cat:"+c.id+":on"; sel.hidden=!s.on;
     c.opts.forEach(o => { const op=document.createElement("option"); op.value=o[0]; op.textContent=o[1]; if(o[0]===s.opt) op.selected=true; sel.appendChild(op); });
     sel.onchange=()=>{ s.opt=sel.value; update(); };
     d.querySelector("input").onchange=e=>{ s.on=e.target.checked; update(); };
@@ -386,10 +387,10 @@ function renderCustoms(){
   const box=$("customs"); box.innerHTML="";
   st.customs.forEach((c,i) => {
     const d=document.createElement("div"); d.className="cat";
-    d.innerHTML='<label class="chk"><input type="checkbox" '+(c.on?"checked":"")+'><span>Your rule '+(i+1)+'</span></label>'+
-      '<label class="f">Short label</label><input type="text" maxlength="28" placeholder="e.g., Oral check-in">'+
-      '<label class="f">What students should know</label><input type="text" maxlength="160" placeholder="One sentence">'+
-      '<label class="f">Type</label><select><option value="info">Format or requirement</option><option value="yes">Permitted</option><option value="cond">Conditions apply</option><option value="no">Not permitted</option></select>';
+    d.innerHTML='<label class="chk"><input type="checkbox" id="cu'+i+'on" '+(c.on?"checked":"")+'><span>Your rule '+(i+1)+'</span></label>'+
+      '<label class="f" for="cu'+i+'lab">Short label (rule '+(i+1)+')</label><input type="text" id="cu'+i+'lab" maxlength="28" placeholder="e.g., Oral check-in">'+
+      '<label class="f" for="cu'+i+'txt">What students should know (rule '+(i+1)+')</label><input type="text" id="cu'+i+'txt" maxlength="160" placeholder="One sentence">'+
+      '<label class="f" for="cu'+i+'sel">Type (rule '+(i+1)+')</label><select id="cu'+i+'sel"><option value="info">Format or requirement</option><option value="yes">Permitted</option><option value="cond">Conditions apply</option><option value="no">Not permitted</option></select>';
     const [chk, lab, txt] = d.querySelectorAll("input"); const sel=d.querySelector("select");
     lab.value=c.label; txt.value=c.text; sel.value=c.status;
     chk.onchange=()=>{c.on=chk.checked;update(false)}; lab.oninput=()=>{c.label=lab.value;if(lab.value)c.on=chk.checked=true;update(false)};
@@ -691,9 +692,11 @@ function update(rebuild=true){
   document.querySelectorAll(".lvl").forEach(b => b.setAttribute("aria-pressed", st.consent ? b.dataset.level===String(st.cLevel) : b.dataset.level==="none"));
   $("aiMore").hidden = st.stance==="prohibited";
   $("consentMore").hidden = !st.consent;
-  if(rebuild){ renderChips(); renderCats(); }
-  document.querySelectorAll("[data-style]").forEach(b=>b.setAttribute("aria-checked", b.dataset.style===st.style));
-  const keep=st.style; document.querySelectorAll("[data-thumb]").forEach(t=>{ st.style=t.dataset.thumb; t.innerHTML=renderHTML(); const w=t.clientWidth||140; t.firstElementChild.style.zoom=w/760; t.firstElementChild.setAttribute("aria-hidden","true"); t.querySelectorAll("a").forEach(a=>a.tabIndex=-1); }); st.style=keep;
+  if(rebuild){ const ae=document.activeElement, fk=ae&&ae.dataset?ae.dataset.fk:null;
+    renderChips(); renderCats();
+    if(fk){ const t=document.querySelector('[data-fk="'+CSS.escape(fk)+'"]') || (fk.startsWith("ctool:") ? $("toolWrite") : null); if(t) t.focus(); } }
+  document.querySelectorAll("[data-style]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.style===st.style));
+  const keep=st.style; document.querySelectorAll("[data-thumb]").forEach(t=>{ st.style=t.dataset.thumb; t.innerHTML=renderHTML(); const w=t.clientWidth||140; t.firstElementChild.style.zoom=w/760; t.firstElementChild.setAttribute("aria-hidden","true"); t.querySelectorAll("a").forEach(a=>{a.removeAttribute("href");a.removeAttribute("tabindex")}); t.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id")); }); st.style=keep;
   const box=$("svgBox"); box.innerHTML = renderHTML(); const k=Math.min(1,(box.clientWidth||488)/760); const inner=box.firstElementChild; inner.style.zoom=k;
   $("noticeWrap").hidden = !st.consent; if(st.consent) $("noticeTxt").textContent = noticeText();
   try{ history.replaceState(null, "", "#"+toHash()); }catch(e){}
